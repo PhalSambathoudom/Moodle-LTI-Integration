@@ -29,7 +29,7 @@ docker compose up -d --build
 Open http://localhost:8080 and finish the install.
 In CodeRunner settings, set the Jobe server to `jobe` (see `docker/README_CONFIGURATION_JOBE.md`).
 
-**2. Let Moodle call the website** â€“ add to `/var/www/html/config.php` in `moodle_app`:
+**2. Let Moodle call the website**: add to `/var/www/html/config.php` in `moodle_app`:
 ```php
 $CFG->curlsecurityblockedhosts = '';
 $CFG->curlsecurityallowedport = '';
@@ -40,7 +40,7 @@ $CFG->curlsecurityallowedport = '';
 docker cp moodle-adapter/examconnect moodle_app:/var/www/html/local/examconnect
 docker exec moodle_app chown -R www-data:www-data /var/www/html/local/examconnect
 ```
-Then open **Site administration â†’ Notifications**.
+Then open **Site administration → Notifications**.
 
 **4. Create the bot for the Adapter**
 - Enable **Web services** and the **REST** protocol
@@ -57,8 +57,14 @@ npm start
 Check that it shows `Adapter ...: OK`. Keep this window open.
 
 **6. Connect the website to Moodle**
-- **Site administration â†’ Plugins â†’ External tool â†’ Manage tools**: paste `http://<IP>:3000/register`, then activate **Web Exam**
+- **Site administration → Plugins → External tool → Manage tools**: paste `http://<IP>:3000/register`, then activate **Web Exam**
 - Adapter setting **Web exam tool URL**: `http://<IP>:3000`
+
+## Create an exam
+
+Add a **Web Exam** activity as usual (Launch container: **Existing window**). The Adapter adds two pages under **More**:
+- **Exam files and tests**: starter files, self-check tests and time limit (examples in `demo-files/`)
+- **Web exam submissions**: view students' code or **Download all** as a zip
 
 ## Run it again (e.g. after the Wi-Fi changes)
 
