@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Exam</title>
+<link rel="stylesheet" href="/static/style.css">
+<script id="boot" type="application/json">__BOOT__</script>
+</head>
+<body>
+<header>
+  <h1 id="title">Web Exam</h1>
+  <span class="timer" id="timer"></span>
+  <span class="who" id="who"></span>
+</header>
+<div id="teacherBar" class="teacherbar" hidden></div>
+<div id="capsWarn" class="status err" hidden></div>
+<div id="infoBar" class="status info" hidden></div>
+<main class="exam" id="main">
+  <section class="col">
+    <div class="pane-title">Instructions</div>
+    <div class="instructions" id="instructions"></div>
+  </section>
+  <section class="col" id="editorCol">
+    <div class="tabs" id="tabs"></div>
+    <div id="editor"></div>
+    <div class="toolbar">
+      <button id="runBtn">▶ Run preview</button>
+      <button id="checkBtn">✓ Check</button>
+      <span class="spacer"></span>
+      <button id="backupBtn" title="Download a copy of your answer">Download copy</button>
+      <button id="submitBtn" class="primary">Submit</button>
+    </div>
+  </section>
+  <section class="col" id="previewCol">
+    <div class="pane-title">Preview</div>
+    <iframe class="preview" id="preview" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
+    <div class="results" id="results" hidden></div>
+    <div class="console">
+      <div class="pane-title console-head">Console <button type="button" id="clearConsole" class="tiny">Clear</button></div>
+      <pre id="consoleOut" class="console-out"><span class="muted">console.log output and errors from your page appear here.</span></pre>
+    </div>
+  </section>
+</main>
+<div id="status" class="status" hidden></div>
+<script src="/static/exam.js"></script>
+</body>
+</html>

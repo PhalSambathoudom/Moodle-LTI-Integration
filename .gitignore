@@ -1,0 +1,22 @@
+# Secrets
+.env
+tool/config.json
+tool/data/*
+!tool/data/.gitkeep
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Junk / build
+a.out
+*.bak
+*.zip
+*.sql
+*.sql.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
